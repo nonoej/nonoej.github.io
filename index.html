@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visita a banca do 9.º EJ às quartas-feiras e apoia a nossa viagem de finalistas.">
+  <meta name="theme-color" content="#fff5df">
+  <title>A Banca do 9.º EJ · Viagem de finalistas</title>
+  <link rel="icon" href="assets/icone-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,75,1&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="banca.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inicio">Saltar para o conteúdo</a>
+  <header class="topo">
+    <div class="limite barra">
+      <a class="marca" href="#inicio"><span class="marca-selo" aria-hidden="true">9</span><span>A Banca <small>DO 9.º EJ</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#horario">Horário</a><a href="#ementa">Ementa</a><a href="#viagem">A viagem</a>
+      </nav>
+      <a class="botao pequeno" href="https://revolut.me/jcunha12"><span aria-hidden="true">♡</span> Doar <span class="so-desktop">via Revolut</span></a>
+    </div>
+  </header>
+  <main id="inicio">
+    <div class="limite">
+      <div class="angariacao">
+        <span class="moeda" aria-hidden="true">€</span>
+        <div><p>Total angariado</p><strong id="total" aria-live="polite">Por publicar</strong></div>
+      </div>
+    </div>
+    <section class="limite destaque" aria-labelledby="titulo">
+      <div class="introducao">
+        <h1 id="titulo">A banca dos<br><em>finalistas<span>.</span></em></h1>
+        <p class="abertura">Somos o <strong>9.º EJ</strong>! Todas as quartas-feiras, juntamos lanches, jogos e prémios para angariar fundos para a nossa viagem de finalistas.</p>
+        <div class="acoes">
+          <a class="botao" href="#ementa">Ver a ementa</a>
+          <a class="botao contorno" href="https://revolut.me/jcunha12"><span aria-hidden="true">♡</span> Doar via Revolut</a>
+        </div>
+      </div>
+      <div class="ilustracao">
+        <div class="halo" aria-hidden="true"></div>
+        <span class="brilho brilho-a" aria-hidden="true">✦</span><span class="brilho brilho-b" aria-hidden="true">✧</span><span class="brilho brilho-c" aria-hidden="true">✦</span>
+        <a class="emblema-link" href="assets/emblema.jpg" data-imagem="Emblema do 9.º EJ" aria-label="Ampliar o emblema do 9.º EJ">
+          <img class="emblema" src="assets/emblema.jpg" width="640" height="640" alt="Emblema ilustrado do 9.º EJ com uma coroa, um brigadeiro e bebidas.">
+        </a>
+        <div class="etiqueta"><span aria-hidden="true">✷</span> QUARTAS, 13H–17H</div>
+      </div>
+    </section>
+
+    <section class="limite" id="horario" aria-labelledby="estado">
+      <div class="horario">
+        <div class="horario-texto">
+          <h2 id="estado" aria-live="polite">A próxima banca</h2>
+          <p id="data">Quartas-feiras, das 13h às 17h (hora de Lisboa).</p>
+        </div>
+        <span class="relogio-leitor" id="tempo-restante" role="timer" aria-label="Tempo restante"></span>
+        <div class="relogio" aria-hidden="true">
+          <div><b id="dias"><span>–</span></b><span>Dias</span></div>
+          <div><b id="horas"><span>–</span></b><span>Horas</span></div>
+          <div><b id="minutos"><span>–</span></b><span>Minutos</span></div>
+          <div><b id="segundos"><span>–</span></b><span>Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="limite ementa" id="ementa" aria-labelledby="titulo-ementa">
+      <div class="cabecalho-seccao aparecer"><span class="sobretitulo"><span aria-hidden="true">✷</span> DA NOSSA BANCA</span><h2 id="titulo-ementa">A ementa</h2><p>Doces, salgados e bebidas para o teu intervalo.</p></div>
+      <div class="menu-grade">
+        <section class="menu-cartao aparecer" aria-labelledby="doces"><h3 id="doces">Doces <span aria-hidden="true">✿</span></h3><dl>
+          <div><dt>Pipocas</dt><dd>0,30 €</dd></div><div><dt>Waffles</dt><dd>1,00 €</dd></div>
+          <div><dt>Brigadeiros</dt><dd>0,70 €</dd></div><div><dt>Bolo de cenoura</dt><dd>1,40 €</dd></div>
+        </dl></section>
+        <section class="menu-cartao aparecer" aria-labelledby="salgados"><h3 id="salgados">Salgados <span aria-hidden="true">✦</span></h3><dl>
+          <div><dt>Pão de queijo</dt><dd>0,30 €</dd></div><div><dt>Folhado de salsicha</dt><dd>0,80 €</dd></div>
+        </dl></section>
+        <section class="menu-cartao aparecer" aria-labelledby="bebidas"><h3 id="bebidas">Bebidas <span aria-hidden="true">✺</span></h3><dl>
+          <div><dt>Limonada</dt><dd>0,60 €</dd></div><div><dt>Chai</dt><dd>0,80 €</dd></div>
+        </dl></section>
+        <section class="menu-cartao aparecer" aria-labelledby="combinacoes"><h3 id="combinacoes">Combinações <span aria-hidden="true">♡</span></h3><dl>
+          <div><dt>Chai + brigadeiro</dt><dd>1,30 €</dd></div><div><dt>Brigadeiro + pão de queijo</dt><dd>0,90 €</dd></div>
+        </dl></section>
+      </div>
+      <a class="ligacao" href="assets/cartaz-ementa.jpg" data-imagem="Cartaz da ementa">Ver o cartaz da ementa</a>
+      <div class="chai aparecer">
+        <a class="chai-imagem" href="assets/cartaz-chai.jpg" data-imagem="Cartaz do chai" aria-label="Ampliar o cartaz do chai">
+          <img src="assets/chai-recorte.jpg" width="450" height="400" loading="lazy" alt="">
+        </a>
+        <div><span class="sobretitulo">DA ÍNDIA À NOSSA BANCA</span><h3>Já provaste chai?</h3>
+          <p>É uma bebida de origem indiana que junta chá, leite e especiarias. Podes pedi-la simples ou com um brigadeiro.</p>
+          <a class="ligacao" href="assets/cartaz-chai.jpg" data-imagem="Cartaz do chai">Ver o cartaz do chai</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="viagem" id="viagem" aria-labelledby="titulo-viagem">
+      <div class="limite viagem-grade">
+        <div class="aparecer"><span class="sobretitulo"><span aria-hidden="true">✷</span> VIAGEM DE FINALISTAS</span>
+          <h2 id="titulo-viagem">Uma viagem para fechar o 9.º ano</h2>
+          <p>Estamos a acabar o 3.º ciclo e queremos celebrar com uma viagem de turma. Passa pela banca, participa nos nossos jogos ou contribui através do Revolut. Obrigado por fazeres parte desta aventura!</p>
+          <a class="botao" href="https://revolut.me/jcunha12"><span aria-hidden="true">♡</span> Doar via Revolut</a>
+        </div>
+        <a class="cartaz aparecer" href="assets/cartaz-banca.jpg" data-imagem="Cartaz da banca do 9.º EJ"><img src="assets/cartaz-banca.jpg" width="720" height="1080" loading="lazy" alt="Ver o cartaz ilustrado da banca do 9.º EJ"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="limite rodape"><strong>A Banca do 9.º EJ</strong></footer>
+  <dialog class="visor" id="visor-imagem" aria-labelledby="visor-titulo">
+    <header class="visor-barra">
+      <h2 id="visor-titulo">Imagem</h2>
+      <form method="dialog"><button class="visor-fechar" type="submit" aria-label="Fechar imagem" autofocus><span aria-hidden="true">×</span></button></form>
+    </header>
+    <img id="visor-foto" alt="">
+  </dialog>
+</body>
+</html>

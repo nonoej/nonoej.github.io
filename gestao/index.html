@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5df">
+  <meta name="robots" content="noindex">
+  <title>Gestão da Banca · 9.º EJ</title>
+  <link rel="icon" href="../assets/icone-192.png">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="gestao.css">
+  <script type="module" src="gestao.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-barra">
+      <a class="marca" href="../index.html"><span class="marca-selo" aria-hidden="true">9</span><span>A Banca <small>DO 9.º EJ</small></span></a>
+      <button class="ligacao sem-caixa" id="sair" type="button" hidden>Terminar sessão</button>
+    </header>
+    <div class="app-corpo">
+      <article class="talão">
+        <div><p>Total publicado</p><strong id="publicado">A carregar…</strong></div>
+        <img src="../assets/emblema.jpg" width="100" height="100" alt="">
+      </article>
+      <section class="app-painel">
+        <h1>Gestão da banca</h1>
+        <p id="aviso" role="status" hidden></p>
+        <form id="login" hidden>
+          <label for="senha">Palavra-passe</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+          <button class="botao" type="submit">Entrar</button>
+        </form>
+        <form id="editar" hidden>
+          <p>Indica o total acumulado que deve aparecer no site.</p>
+          <label for="montante">Novo total (€)</label>
+          <input id="montante" name="montante" type="text" inputmode="decimal" maxlength="10" placeholder="0,00" aria-describedby="ajuda-montante" required>
+          <p id="ajuda-montante" class="ajuda">Usa até duas casas decimais. Exemplo: 145,50.</p>
+          <button class="botao" type="submit">Publicar total</button>
+        </form>
+      </section>
+      <button class="ligacao sem-caixa" id="instalar" type="button" hidden>Instalar app</button>
+      <details class="instalacao" id="instrucoes">
+        <summary>Como instalar no Android</summary>
+        <p>Abre esta página no Chrome. No menu ⋮, escolhe «Adicionar ao ecrã principal» e depois «Instalar».</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "./index.html",
+  "name": "Gestão da Banca do 9.º EJ",
+  "short_name": "Banca 9.º EJ",
+  "description": "Atualiza o total angariado para a viagem de finalistas.",
+  "lang": "pt-PT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5df",
+  "theme_color": "#fff5df",
+  "icons": [
+    { "src": "../assets/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

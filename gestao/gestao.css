@@ -1,0 +1,23 @@
+[hidden] { display:none !important; }
+.app { min-height:100dvh; padding:env(safe-area-inset-top) max(1rem,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1rem,env(safe-area-inset-left)); }
+.app-barra,.app-corpo { width:min(100%,36rem); margin-inline:auto; }
+.app-barra { min-height:4.7rem; display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center; justify-content:space-between; }
+.app-corpo { padding-block:1rem 2rem; }
+.talão { display:grid; grid-template-columns:minmax(0,1fr) clamp(3rem,22%,6rem); gap:.75rem; align-items:center; border-radius:21px; padding:1.2rem; background:#ffd68a; color:#361808; border:2px solid #361808; box-shadow:0 5px 0 #361808; animation:entrada .5s ease both; }
+.talão p { font-weight:800; }
+.talão strong { display:block; font:900 clamp(1.65rem,6vw,2.7rem)/1.07 var(--display); margin-top:.3rem; overflow-wrap:anywhere; }
+.talão img { border-radius:50%; transform:rotate(8deg); }
+.app-painel { margin-top:1.35rem; padding:clamp(1rem,4vw,1.7rem); border:1px solid var(--linha); border-radius:21px; background:var(--cartao); animation:entrada .55s .08s both; }
+.app-painel h1 { margin:0 0 .75rem; font-size:clamp(1.9rem,7vw,2.8rem); }
+.app-painel p { color:var(--atenuado); }
+form label { display:block; font-weight:900; margin-top:.85rem; }
+form input { width:100%; min-height:3rem; margin:.24rem 0 0; padding:.63rem .85rem; border:1px solid var(--atenuado); background:var(--papel); color:var(--tinta); border-radius:11px; font:inherit; }
+form input[aria-invalid="true"] { border:2px solid var(--vinho); }
+form .botao { width:100%; margin-top:1.2rem; }
+.ajuda { margin-top:.35rem; font-size:.9rem; }
+#aviso { margin:.65rem 0; padding:.62rem .75rem; background:var(--papel); border-inline-start:3px solid var(--vinho); border-radius:6px; }
+.sem-caixa { color:var(--vinho); border:0; background:transparent; padding:.3rem .1rem; font:900 1rem var(--corpo); text-decoration:underline; cursor:pointer; }
+.instalacao { margin-top:1rem; color:var(--atenuado); }
+.instalacao summary { min-height:44px; cursor:pointer; padding-block:.45rem; font-weight:800; }
+.instalacao p { margin-bottom:.65rem; }
+@media (display-mode:standalone) { #instrucoes,#instalar { display:none; } }
