@@ -9,8 +9,8 @@
   <link rel="icon" href="../assets/icone-192.png">
   <link rel="manifest" href="app.webmanifest">
   <link rel="stylesheet" href="../estilo.css">
-  <link rel="stylesheet" href="gestao.css">
-  <script type="module" src="gestao.js"></script>
+  <link rel="stylesheet" href="gestao.css?v=movimentos">
+  <script type="module" src="gestao.js?v=movimentos"></script>
 </head>
 <body>
   <main class="app">
@@ -32,11 +32,13 @@
           <button class="botao" type="submit">Entrar</button>
         </form>
         <form id="editar" hidden>
-          <p>Indica o total acumulado que deve aparecer no site.</p>
-          <label for="montante">Novo total (€)</label>
+          <label for="montante">Valor da venda ou correção (€)</label>
           <input id="montante" name="montante" type="text" inputmode="decimal" maxlength="10" placeholder="0,00" aria-describedby="ajuda-montante" required>
-          <p id="ajuda-montante" class="ajuda">Usa até duas casas decimais. Exemplo: 145,50.</p>
-          <button class="botao" type="submit">Publicar total</button>
+          <p id="ajuda-montante" class="ajuda">Introduz o valor a acrescentar ou a retirar. Exemplo: 2,50.</p>
+          <div class="acoes-montante">
+            <button class="botao" type="submit" value="adicionar">Registar venda</button>
+            <button class="botao contorno" type="submit" value="retirar">Retirar valor</button>
+          </div>
         </form>
       </section>
       <button class="ligacao sem-caixa" id="instalar" type="button" hidden>Instalar app</button>

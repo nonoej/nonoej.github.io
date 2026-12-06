@@ -14,6 +14,8 @@ form label { display:block; font-weight:900; margin-top:.85rem; }
 form input { width:100%; min-height:3rem; margin:.24rem 0 0; padding:.63rem .85rem; border:1px solid var(--atenuado); background:var(--papel); color:var(--tinta); border-radius:11px; font:inherit; }
 form input[aria-invalid="true"] { border:2px solid var(--vinho); }
 form .botao { width:100%; margin-top:1.2rem; }
+.acoes-montante { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.8rem; margin-top:1.2rem; }
+.acoes-montante .botao { margin-top:0; }
 .ajuda { margin-top:.35rem; font-size:.9rem; }
 #aviso { margin:.65rem 0; padding:.62rem .75rem; background:var(--papel); border-inline-start:3px solid var(--vinho); border-radius:6px; }
 .sem-caixa { color:var(--vinho); border:0; background:transparent; padding:.3rem .1rem; font:900 1rem var(--corpo); text-decoration:underline; cursor:pointer; }

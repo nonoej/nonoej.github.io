@@ -10,10 +10,11 @@ const senha = elemento("senha");
 const editar = elemento("editar");
 const sair = elemento("sair");
 const montante = elemento("montante");
+const acoesMontante = editar.querySelectorAll("button");
 const aviso = elemento("aviso");
 const publicado = elemento("publicado");
+const maximoCentimos = 999999999;
 let sessao;
-let total;
 
 function mostrarAviso(mensagem = "") {
   aviso.hidden = !mensagem;
@@ -21,7 +22,6 @@ function mostrarAviso(mensagem = "") {
 }
 
 function mostrarTotal(registo) {
-  total = registo;
   publicado.textContent = registo.centimos === null ? "Por publicar" : euros.format(registo.centimos / 100);
 }
 
@@ -29,7 +29,7 @@ function mostrarEditor() {
   login.hidden = true;
   editar.hidden = false;
   sair.hidden = false;
-  montante.value = total.centimos === null ? "" : (total.centimos / 100).toFixed(2).replace(".", ",");
+  editar.reset();
   montante.removeAttribute("aria-invalid");
   montante.focus();
 }
@@ -74,22 +74,35 @@ montante.addEventListener("input", () => montante.removeAttribute("aria-invalid"
 
 editar.addEventListener("submit", async evento => {
   evento.preventDefault();
-  if (!sessao) return;
+  const acao = evento.submitter?.value;
+  if (!sessao || montante.disabled || (acao !== "adicionar" && acao !== "retirar")) return;
   const centimos = lerCentimos(montante.value);
-  if (centimos === null) {
+  if (!centimos) {
     montante.setAttribute("aria-invalid", "true");
-    mostrarAviso("Introduz um valor em euros com até duas casas decimais. Exemplo: 145,50.");
+    mostrarAviso("Introduz um valor positivo em euros com até duas casas decimais. Exemplo: 2,50.");
     montante.focus();
     return;
   }
-  const botao = editar.querySelector("button");
-  botao.disabled = sair.disabled = montante.disabled = true;
-  mostrarAviso("A publicar…");
+  const aRetirar = acao === "retirar";
+  acoesMontante.forEach(botao => { botao.disabled = true; });
+  sair.disabled = montante.disabled = true;
+  mostrarAviso(aRetirar ? "A retirar o valor…" : "A registar a venda…");
   try {
-    const [novaLinha] = await publicarTotal(sessao, centimos, total.revisao);
+    const atual = await obterTotal();
+    mostrarTotal(atual);
+    const novoTotal = (atual.centimos ?? 0) + (aRetirar ? -centimos : centimos);
+    if (novoTotal < 0 || novoTotal > maximoCentimos) {
+      montante.setAttribute("aria-invalid", "true");
+      mostrarAviso(novoTotal < 0
+        ? "O valor a retirar é superior ao total publicado."
+        : "A venda ultrapassa o limite do total publicado.");
+      return;
+    }
+    const [novaLinha] = await publicarTotal(sessao, novoTotal, atual.revisao);
     if (novaLinha) {
       mostrarTotal(novaLinha);
-      mostrarAviso("Total publicado no site.");
+      editar.reset();
+      mostrarAviso(aRetirar ? "Valor retirado do total." : "Venda registada.");
     } else {
       mostrarTotal(await obterTotal());
       mostrarAviso("O total foi alterado entretanto ou o teu acesso mudou. Confirma o total publicado antes de voltares a tentar.");
@@ -99,10 +112,14 @@ editar.addEventListener("submit", async evento => {
       mostrarLogin();
       mostrarAviso("A sessão terminou. Entra novamente para publicares o total.");
     } else {
-      mostrarAviso("Não foi possível confirmar a publicação. Verifica a ligação e tenta novamente.");
+      const atualizado = await obterTotal().catch(() => null);
+      if (atualizado) mostrarTotal(atualizado);
+      mostrarAviso("Não foi possível confirmar a operação. Confirma o total publicado antes de voltares a tentar.");
     }
   } finally {
-    botao.disabled = sair.disabled = montante.disabled = false;
+    acoesMontante.forEach(botao => { botao.disabled = false; });
+    sair.disabled = montante.disabled = false;
+    (sessao ? montante : senha).focus();
   }
 });
 
