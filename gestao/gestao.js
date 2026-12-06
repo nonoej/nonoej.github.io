@@ -14,7 +14,13 @@ const acoesMontante = editar.querySelectorAll("button");
 const aviso = elemento("aviso");
 const publicado = elemento("publicado");
 const maximoCentimos = 999999999;
+const mensagensConfirmacao = {
+  adicionar: "Venda registada.",
+  retirar: "Valor retirado do total.",
+  definir: "Total definido.",
+};
 let sessao;
+let revisaoVisivel;
 
 function mostrarAviso(mensagem = "") {
   aviso.hidden = !mensagem;
@@ -22,6 +28,7 @@ function mostrarAviso(mensagem = "") {
 }
 
 function mostrarTotal(registo) {
+  revisaoVisivel = registo.revisao;
   publicado.textContent = registo.centimos === null ? "Por publicar" : euros.format(registo.centimos / 100);
 }
 
@@ -75,22 +82,30 @@ montante.addEventListener("input", () => montante.removeAttribute("aria-invalid"
 editar.addEventListener("submit", async evento => {
   evento.preventDefault();
   const acao = evento.submitter?.value;
-  if (!sessao || montante.disabled || (acao !== "adicionar" && acao !== "retirar")) return;
+  if (!sessao || montante.disabled || !Object.hasOwn(mensagensConfirmacao, acao)) return;
+  const aDefinir = acao === "definir";
   const centimos = lerCentimos(montante.value);
-  if (!centimos) {
+  if (centimos === null || (!aDefinir && centimos === 0)) {
     montante.setAttribute("aria-invalid", "true");
-    mostrarAviso("Introduz um valor positivo em euros com até duas casas decimais. Exemplo: 2,50.");
+    mostrarAviso(aDefinir
+      ? "Introduz um total em euros com até duas casas decimais. Exemplo: 150,00."
+      : "Introduz um valor positivo em euros com até duas casas decimais. Exemplo: 2,50.");
     montante.focus();
     return;
   }
   const aRetirar = acao === "retirar";
+  const revisaoAnterior = revisaoVisivel;
   acoesMontante.forEach(botao => { botao.disabled = true; });
   sair.disabled = montante.disabled = true;
-  mostrarAviso(aRetirar ? "A retirar o valor…" : "A registar a venda…");
+  mostrarAviso("A atualizar o total…");
   try {
     const atual = await obterTotal();
     mostrarTotal(atual);
-    const novoTotal = (atual.centimos ?? 0) + (aRetirar ? -centimos : centimos);
+    if (aDefinir && atual.revisao !== revisaoAnterior) {
+      mostrarAviso("O total mudou entretanto. Confirma o valor publicado antes de voltares a definir o total.");
+      return;
+    }
+    const novoTotal = aDefinir ? centimos : (atual.centimos ?? 0) + (aRetirar ? -centimos : centimos);
     if (novoTotal < 0 || novoTotal > maximoCentimos) {
       montante.setAttribute("aria-invalid", "true");
       mostrarAviso(novoTotal < 0
@@ -102,7 +117,7 @@ editar.addEventListener("submit", async evento => {
     if (novaLinha) {
       mostrarTotal(novaLinha);
       editar.reset();
-      mostrarAviso(aRetirar ? "Valor retirado do total." : "Venda registada.");
+      mostrarAviso(mensagensConfirmacao[acao]);
     } else {
       mostrarTotal(await obterTotal());
       mostrarAviso("O total foi alterado entretanto ou o teu acesso mudou. Confirma o total publicado antes de voltares a tentar.");
