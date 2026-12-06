@@ -9,8 +9,8 @@
   <link rel="icon" href="../assets/icone-192.png">
   <link rel="manifest" href="app.webmanifest">
   <link rel="stylesheet" href="../estilo.css">
-  <link rel="stylesheet" href="gestao.css?v=movimentos">
-  <script type="module" src="gestao.js?v=definir-total"></script>
+  <link rel="stylesheet" href="gestao.css?v=registar-conta">
+  <script type="module" src="gestao.js?v=registar-conta"></script>
 </head>
 <body>
   <main class="app">
@@ -41,6 +41,41 @@
             <button class="botao contorno" type="submit" value="definir">Definir total</button>
           </div>
         </form>
+      </section>
+      <section class="app-painel caixa" id="caixa" aria-labelledby="caixa-titulo" hidden>
+        <h2 id="caixa-titulo">Caixa</h2>
+        <div class="conta-resumo">
+          <div><span>Total da conta</span><output id="conta-total" aria-live="polite">0,00 €</output></div>
+          <div class="conta-acoes">
+            <button class="botao pequeno" id="registar-conta" type="button" aria-label="Registar venda da conta" disabled>Registar venda</button>
+            <button class="ligacao sem-caixa" id="limpar-conta" type="button" disabled>Limpar conta</button>
+          </div>
+          <p id="aviso-conta" role="status" hidden></p>
+        </div>
+        <ul class="conta-itens" id="itens-caixa" aria-label="Produtos da ementa"></ul>
+        <template id="modelo-item">
+          <li class="conta-item">
+            <div><strong data-nome></strong><span class="preco-unitario" data-unitario></span></div>
+            <div class="quantidade" role="group">
+              <button type="button" data-passo="-1">−</button>
+              <span data-quantidade>0</span>
+              <button type="button" data-passo="1">+</button>
+            </div>
+          </li>
+        </template>
+        <details class="editar-precos" id="editar-precos">
+          <summary>Editar preços</summary>
+          <p>Os preços guardados aparecem na caixa e na ementa do site. Os cartazes mostram os preços originais.</p>
+          <p id="aviso-precos" role="status" hidden></p>
+          <button class="ligacao sem-caixa" id="recarregar-precos" type="button" hidden>Tentar novamente</button>
+          <form id="formulario-precos">
+            <fieldset id="campos-precos" disabled>
+              <legend class="relogio-leitor">Preços em euros</legend>
+              <div id="itens-precos"></div>
+              <button class="botao" type="submit">Guardar preços</button>
+            </fieldset>
+          </form>
+        </details>
       </section>
       <button class="ligacao sem-caixa" id="instalar" type="button" hidden>Instalar app</button>
       <details class="instalacao" id="instrucoes">

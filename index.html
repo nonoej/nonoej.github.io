@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,75,1&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
-  <script type="module" src="banca.js"></script>
+  <script type="module" src="banca.js?v=precos"></script>
 </head>
 <body>
   <a class="skip" href="#inicio">Saltar para o conteúdo</a>
@@ -70,17 +70,17 @@
       <div class="cabecalho-seccao aparecer"><span class="sobretitulo"><span aria-hidden="true">✷</span> DA NOSSA BANCA</span><h2 id="titulo-ementa">A ementa</h2><p>Doces, salgados e bebidas para o teu intervalo.</p></div>
       <div class="menu-grade">
         <section class="menu-cartao aparecer" aria-labelledby="doces"><h3 id="doces">Doces <span aria-hidden="true">✿</span></h3><dl>
-          <div><dt>Pipocas</dt><dd>0,30 €</dd></div><div><dt>Waffles</dt><dd>1,00 €</dd></div>
-          <div><dt>Brigadeiros</dt><dd>0,70 €</dd></div><div><dt>Bolo de cenoura</dt><dd>1,40 €</dd></div>
+          <div><dt>Pipocas</dt><dd data-preco="pipocas">0,30 €</dd></div><div><dt>Waffles</dt><dd data-preco="waffles">1,00 €</dd></div>
+          <div><dt>Brigadeiros</dt><dd data-preco="brigadeiros">0,70 €</dd></div><div><dt>Bolo de cenoura</dt><dd data-preco="bolo-cenoura">1,40 €</dd></div>
         </dl></section>
         <section class="menu-cartao aparecer" aria-labelledby="salgados"><h3 id="salgados">Salgados <span aria-hidden="true">✦</span></h3><dl>
-          <div><dt>Pão de queijo</dt><dd>0,30 €</dd></div><div><dt>Folhado de salsicha</dt><dd>0,80 €</dd></div>
+          <div><dt>Pão de queijo</dt><dd data-preco="pao-queijo">0,30 €</dd></div><div><dt>Folhado de salsicha</dt><dd data-preco="folhado-salsicha">0,80 €</dd></div>
         </dl></section>
         <section class="menu-cartao aparecer" aria-labelledby="bebidas"><h3 id="bebidas">Bebidas <span aria-hidden="true">✺</span></h3><dl>
-          <div><dt>Limonada</dt><dd>0,60 €</dd></div><div><dt>Chai</dt><dd>0,80 €</dd></div>
+          <div><dt>Limonada</dt><dd data-preco="limonada">0,60 €</dd></div><div><dt>Chai</dt><dd data-preco="chai">0,80 €</dd></div>
         </dl></section>
         <section class="menu-cartao aparecer" aria-labelledby="combinacoes"><h3 id="combinacoes">Combinações <span aria-hidden="true">♡</span></h3><dl>
-          <div><dt>Chai + brigadeiro</dt><dd>1,30 €</dd></div><div><dt>Brigadeiro + pão de queijo</dt><dd>0,90 €</dd></div>
+          <div><dt>Chai + brigadeiro</dt><dd data-preco="chai-brigadeiro">1,30 €</dd></div><div><dt>Brigadeiro + pão de queijo</dt><dd data-preco="brigadeiro-pao">0,90 €</dd></div>
         </dl></section>
       </div>
       <a class="ligacao" href="assets/cartaz-ementa.jpg" data-imagem="Cartaz da ementa">Ver o cartaz da ementa</a>

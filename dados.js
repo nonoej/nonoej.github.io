@@ -2,6 +2,20 @@ import { config } from "./config.js";
 
 export const ligado = Boolean(config.supabaseUrl && config.supabasePublicKey);
 export const euros = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
+export const maximoCentimos = 999999999;
+export const produtos = [
+  { id: "pipocas", nome: "Pipocas", preco: 30 },
+  { id: "waffles", nome: "Waffles", preco: 100 },
+  { id: "brigadeiros", nome: "Brigadeiros", preco: 70 },
+  { id: "bolo-cenoura", nome: "Bolo de cenoura", preco: 140 },
+  { id: "pao-queijo", nome: "Pão de queijo", preco: 30 },
+  { id: "folhado-salsicha", nome: "Folhado de salsicha", preco: 80 },
+  { id: "limonada", nome: "Limonada", preco: 60 },
+  { id: "chai", nome: "Chai", preco: 80 },
+  { id: "chai-brigadeiro", nome: "Chai + brigadeiro", preco: 130 },
+  { id: "brigadeiro-pao", nome: "Brigadeiro + pão de queijo", preco: 90 },
+];
+export const precosOriginais = Object.fromEntries(produtos.map(({ id, preco }) => [id, preco]));
 
 async function pedido(caminho, { metodo = "GET", corpo, token, retorno } = {}) {
   if (!ligado) throw new Error("Configuração em falta.");
@@ -25,6 +39,25 @@ async function pedido(caminho, { metodo = "GET", corpo, token, retorno } = {}) {
 }
 
 const registo = "/rest/v1/angariacao?id=eq.1&select=centimos,revisao";
+const tabelaPrecos = "/rest/v1/precos_banca?id=eq.1&select=valores,revisao";
+
+export async function obterPrecos() {
+  const [linha] = await pedido(tabelaPrecos);
+  if (!Number.isSafeInteger(linha?.revisao) || !produtos.every(({ id }) => {
+    const preco = linha.valores?.[id];
+    return Number.isInteger(preco) && preco >= 0 && preco <= maximoCentimos;
+  })) throw new Error("Preços indisponíveis.");
+  return linha;
+}
+
+export function publicarPrecos(token, valores, revisao) {
+  return pedido(tabelaPrecos + "&revisao=eq." + revisao, {
+    metodo: "PATCH",
+    token,
+    corpo: { valores },
+    retorno: "return=representation",
+  });
+}
 
 export async function obterTotal() {
   const [linha] = await pedido(registo);

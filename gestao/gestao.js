@@ -1,8 +1,9 @@
 import {
-  euros, iniciarSessao, lerCentimos, ligado, obterPermissao,
+  euros, iniciarSessao, lerCentimos, ligado, maximoCentimos, obterPermissao,
   obterTotal, publicarTotal, terminarSessao,
-} from "../dados.js";
+} from "../dados.js?v=precos";
 import { config } from "../config.js";
+import { abrirCaixa, fecharCaixa } from "./caixa.js?v=registar-conta";
 
 const elemento = id => document.getElementById(id);
 const login = elemento("login");
@@ -13,7 +14,6 @@ const montante = elemento("montante");
 const acoesMontante = editar.querySelectorAll("button");
 const aviso = elemento("aviso");
 const publicado = elemento("publicado");
-const maximoCentimos = 999999999;
 const mensagensConfirmacao = {
   adicionar: "Venda registada.",
   retirar: "Valor retirado do total.",
@@ -38,15 +38,17 @@ function mostrarEditor() {
   sair.hidden = false;
   editar.reset();
   montante.removeAttribute("aria-invalid");
+  abrirCaixa(sessao, (centimos, avisar) => aplicarMovimento("adicionar", centimos, avisar));
   montante.focus();
 }
 
-function mostrarLogin() {
+function mostrarLogin(manterConta = false) {
   sessao = null;
   login.hidden = false;
   editar.hidden = true;
   sair.hidden = true;
   editar.reset();
+  fecharCaixa(manterConta);
 }
 
 login.addEventListener("submit", async evento => {
@@ -93,50 +95,61 @@ editar.addEventListener("submit", async evento => {
     montante.focus();
     return;
   }
+  const resultado = await aplicarMovimento(acao, centimos, mostrarAviso);
+  if (resultado === "guardado") editar.reset();
+  if (resultado === "limite") montante.setAttribute("aria-invalid", "true");
+  if (sessao) montante.focus();
+});
+
+async function aplicarMovimento(acao, centimos, avisar) {
+  if (!sessao || montante.disabled) {
+    avisar("Aguarda pela operação anterior e tenta novamente.");
+    return;
+  }
+  const aDefinir = acao === "definir";
   const aRetirar = acao === "retirar";
   const revisaoAnterior = revisaoVisivel;
   acoesMontante.forEach(botao => { botao.disabled = true; });
   sair.disabled = montante.disabled = true;
-  mostrarAviso("A atualizar o total…");
+  avisar("A atualizar o total…");
   try {
     const atual = await obterTotal();
     mostrarTotal(atual);
     if (aDefinir && atual.revisao !== revisaoAnterior) {
-      mostrarAviso("O total mudou entretanto. Confirma o valor publicado antes de voltares a definir o total.");
+      avisar("O total mudou entretanto. Confirma o valor publicado antes de voltares a definir o total.");
       return;
     }
     const novoTotal = aDefinir ? centimos : (atual.centimos ?? 0) + (aRetirar ? -centimos : centimos);
     if (novoTotal < 0 || novoTotal > maximoCentimos) {
-      montante.setAttribute("aria-invalid", "true");
-      mostrarAviso(novoTotal < 0
+      avisar(novoTotal < 0
         ? "O valor a retirar é superior ao total publicado."
         : "A venda ultrapassa o limite do total publicado.");
-      return;
+      return "limite";
     }
     const [novaLinha] = await publicarTotal(sessao, novoTotal, atual.revisao);
     if (novaLinha) {
       mostrarTotal(novaLinha);
-      editar.reset();
-      mostrarAviso(mensagensConfirmacao[acao]);
+      avisar(mensagensConfirmacao[acao]);
+      return "guardado";
     } else {
       mostrarTotal(await obterTotal());
-      mostrarAviso("O total foi alterado entretanto ou o teu acesso mudou. Confirma o total publicado antes de voltares a tentar.");
+      avisar("O total foi alterado entretanto ou o teu acesso mudou. Confirma o total publicado antes de voltares a tentar.");
     }
   } catch (erro) {
     if (erro.status === 401 || erro.status === 403) {
-      mostrarLogin();
+      mostrarLogin(true);
       mostrarAviso("A sessão terminou. Entra novamente para publicares o total.");
+      senha.focus();
     } else {
       const atualizado = await obterTotal().catch(() => null);
       if (atualizado) mostrarTotal(atualizado);
-      mostrarAviso("Não foi possível confirmar a operação. Confirma o total publicado antes de voltares a tentar.");
+      avisar("Não foi possível confirmar a operação. Confirma o total publicado antes de voltares a tentar.");
     }
   } finally {
     acoesMontante.forEach(botao => { botao.disabled = false; });
     sair.disabled = montante.disabled = false;
-    (sessao ? montante : senha).focus();
   }
-});
+}
 
 sair.addEventListener("click", async () => {
   const token = sessao;

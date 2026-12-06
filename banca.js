@@ -1,4 +1,4 @@
-import { euros, ligado, obterTotal } from "./dados.js";
+import { euros, ligado, obterPrecos, obterTotal } from "./dados.js?v=precos";
 import { horario } from "./horario.js";
 
 const estado = document.querySelector("#estado");
@@ -57,8 +57,26 @@ atualizarRelogio();
 atualizarTotal();
 setInterval(atualizarRelogio, 1000);
 if (ligado) {
-  setInterval(() => { if (!document.hidden) atualizarTotal(); }, 15000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) atualizarTotal(); });
+  const etiquetasPrecos = document.querySelectorAll("[data-preco]");
+  const atualizarEmenta = async () => {
+    try {
+      const { valores } = await obterPrecos();
+      for (const etiqueta of etiquetasPrecos) {
+        const preco = euros.format(valores[etiqueta.dataset.preco] / 100);
+        if (etiqueta.textContent !== preco) etiqueta.textContent = preco;
+      }
+    } catch {
+      // Mantém a ementa visível se a ligação aos preços falhar.
+    }
+  };
+  atualizarEmenta();
+  const atualizarDados = () => {
+    if (document.hidden) return;
+    atualizarTotal();
+    atualizarEmenta();
+  };
+  setInterval(atualizarDados, 15000);
+  document.addEventListener("visibilitychange", atualizarDados);
 }
 
 const visor = document.querySelector("#visor-imagem");
